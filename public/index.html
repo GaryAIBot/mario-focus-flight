@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mario Focus Flight</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero card">
+      <div>
+        <p class="eyebrow">Focus simulator</p>
+        <h1>Mario Focus Flight</h1>
+        <p class="sub">A tiny full-stack app that turns focused work into a flight mission, so Mario can stay on course instead of getting pulled into noise.</p>
+      </div>
+      <div class="hero-badge" id="statusBadge">🛫 Boarding focus mode</div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="card summary-card">
+        <p class="label">Mission</p>
+        <h2 id="missionText"></h2>
+      </article>
+      <article class="card summary-card">
+        <p class="label">Destination</p>
+        <h2 id="destinationText"></h2>
+      </article>
+      <article class="card summary-card">
+        <p class="label">Focus stability</p>
+        <div class="meter"><span id="stabilityBar"></span></div>
+        <p id="stabilityText" class="muted"></p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <p class="label">Flight board</p>
+            <h2 id="modeLabel"></h2>
+          </div>
+          <div class="actions">
+            <button id="saveBtn">Save flight plan</button>
+            <button class="secondary" id="resetBtn">Reset</button>
+          </div>
+        </div>
+        <div id="flightBoard" class="timeline"></div>
+      </section>
+
+      <section class="card form-card">
+        <p class="label">Add a flight</p>
+        <h2>What is the next focused stretch?</h2>
+        <form id="flightForm">
+          <div class="form-row">
+            <label>Time<input name="time" placeholder="14:00" required /></label>
+            <label>Flight code<input name="flightCode" placeholder="MF-404" required /></label>
+          </div>
+          <label>Route<input name="route" placeholder="Review Tower to Build Zone" required /></label>
+          <div class="form-row">
+            <label>Altitude<input name="altitude" placeholder="32,000 ft" required /></label>
+            <label>Status<input name="status" placeholder="✈️ Cruising" /></label>
+          </div>
+          <label>Focus target<input name="focusTarget" placeholder="Finish the proposal draft" required /></label>
+          <label>Distraction risk<textarea name="distractionRisk" rows="3" placeholder="What will try to pull Mario off course?"></textarea></label>
+          <button type="submit">Add flight</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
